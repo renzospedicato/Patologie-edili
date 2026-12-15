@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il radon negli edifici: misura, normativa e mitigazione</title>
+<meta name="description" content="Guida tecnica al gas radon negli edifici: rischi per la salute, vie d'ingresso, D.Lgs. 101/2020, misura annuale, tecniche di mitigazione e barriere. Con fonti ufficiali consultabili.">
+<style>
+  :root{
+    --blu:#1F4E79; --blu2:#2E75B6; --grigio:#5A5A5A;
+    --bg:#f6f7f9; --card:#ffffff; --bordo:#e2e6ea; --testo:#22272b;
+    --ok:#1a7f45; --okbg:#e7f5ec;
+    --warn:#9a6700; --warnbg:#fff6e0;
+    --bad:#a11c1c; --badbg:#fdecec;
+    --rn:#B4530F;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Cambria,serif;background:var(--bg);color:var(--testo);line-height:1.6}
+
+  /* Lockup Renzo-ArtHome: identico a quello del catalogo delle patologie.
+     Il logo si inietta da ../normative/logo.js e non si tocca mai. */
+  .brand{background:#fff;border-bottom:1px solid var(--bordo);padding:12px 22px 2px}
+  .rah{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+  .rah>i{width:60px;height:40px;background:no-repeat center/contain;flex:none;display:inline-block}
+  .rah>b{font:700 17px/1 Georgia,'Times New Roman',serif;color:#1F4E79;letter-spacing:.3px}
+
+  header{background:var(--blu);color:#fff;padding:22px 22px 20px}
+  header .in{max-width:860px;margin:0 auto}
+  header .kick{font-size:12px;text-transform:uppercase;letter-spacing:.8px;opacity:.8;margin:0 0 6px}
+  header h1{margin:0;font-size:27px;font-weight:600;letter-spacing:.2px;line-height:1.25}
+  header p.sub{margin:8px 0 0;font-size:15px;opacity:.9;max-width:70ch}
+
+  .wrap{max-width:860px;margin:0 auto;padding:22px 22px 60px}
+  .meta{font-size:13px;color:var(--grigio);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--bordo)}
+  .meta b{color:var(--testo)}
+  .nav{font-size:13px;margin:0 0 6px}
+  .nav a{color:var(--blu2);text-decoration:none}
+  .nav a:hover{text-decoration:underline}
+
+  h2{font-size:21px;color:var(--blu);margin:38px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--bordo);scroll-margin-top:12px}
+  h3{font-size:16px;color:var(--blu);margin:24px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:5px}
+  a{color:var(--blu2)}
+  .cit{font-size:12.5px;color:var(--grigio);white-space:nowrap}
+  .cit a{text-decoration:none;font-weight:600}
+  code{font-family:Consolas,Menlo,monospace;font-size:14px;background:#eef2f7;padding:1px 5px;border-radius:4px}
+
+  .box{background:var(--card);border:1px solid var(--bordo);border-radius:8px;padding:16px 18px;margin:16px 0}
+  .sintesi{border-left:4px solid var(--blu2)}
+  .sintesi h3{margin-top:0}
+  .sintesi ul{margin-bottom:0}
+  .att{background:var(--warnbg);border:1px solid #f0dca8;border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+  .att b.t{color:var(--warn);display:block;margin-bottom:4px}
+  .err{background:var(--badbg);border:1px solid #f3c9c9;border-left:4px solid var(--bad);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+  .err b.t{color:var(--bad);display:block;margin-bottom:4px}
+  .cant{background:#f4f8fc;border:1px solid #d6e4f2;border-left:4px solid var(--blu);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+  .cant b.t{color:var(--blu);display:block;margin-bottom:4px}
+
+  .toc{columns:2;column-gap:28px;font-size:14px;margin:0;padding-left:20px}
+  .toc li{break-inside:avoid}
+  .toc a{text-decoration:none}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 16px;background:#fff}
+  th,td{border:1px solid var(--bordo);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef2f7;color:var(--blu);font-weight:600}
+  td.num{white-space:nowrap;font-weight:600}
+  .tscroll{overflow-x:auto}
+
+  figure{margin:20px 0;background:#fff;border:1px solid var(--bordo);border-radius:8px;padding:12px}
+  figure svg,figure img{width:100%;height:auto;display:block;border-radius:4px}
+  figcaption{font-size:13px;color:var(--grigio);margin-top:8px}
+
+  .formula{font-family:Cambria,Georgia,serif;font-size:18px;text-align:center;background:#fff;border:1px solid var(--bordo);border-radius:8px;padding:12px;margin:12px 0}
+
+  .check{list-style:none;padding-left:0}
+  .check li{padding-left:28px;position:relative}
+  .check li::before{content:"";position:absolute;left:4px;top:5px;width:14px;height:14px;border:2px solid var(--blu2);border-radius:3px}
+
+  ol.fonti{font-size:13.5px;padding-left:26px}
+  ol.fonti li{margin-bottom:7px;scroll-margin-top:12px}
+  ol.fonti li:target{background:#fff6e0;border-radius:4px}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;vertical-align:1px}
+  .t-it{background:#eef7f0;color:#1a7f45}
+  .t-int{background:#eef2f7;color:var(--blu2)}
+  .t-prod{background:var(--warnbg);color:var(--warn)}
+
+  footer{border-top:1px solid var(--bordo);margin-top:40px;padding-top:14px;font-size:12px;color:#8a9099}
+  @media(max-width:640px){
+    header h1{font-size:22px}
+    .toc{columns:1}
+    .wrap{padding:16px 14px 50px}
+  }
+  @media print{
+    .brand,.nav{display:none}
+    header{background:#fff;color:var(--blu);border-bottom:2px solid var(--blu)}
+    body{background:#fff}
+    .box,figure{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="brand"><div class="rah"><i></i><b>Renzo-ArtHome</b></div></div>
+
+<header>
+  <div class="in">
+    <p class="kick">Approfondimento tecnico · Qualità dell'aria interna e gas dal suolo</p>
+    <h1>Il radon negli edifici: misura, normativa e mitigazione</h1>
+    <p class="sub">Che cos'è, come entra, che cosa chiede la legge italiana, come si misura e quali interventi funzionano davvero. Una guida per tecnici, imprese e proprietari, con ogni dato collegato alla sua fonte ufficiale.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <p class="nav"><a href="../index.html">&larr; Catalogo delle patologie edilizie</a> · <a href="../normative/index.html">Quadro normativo per patologia</a></p>
+
+  <p class="meta">
+    <b>Oronzo (Renzo) Spedicato</b>, Renzo-ArtHome · Dicembre 2026 · Fonti verificate il 15/12/2026<br>
+    Tratto e aggiornato dai capitoli sul radon e sui seminterrati del libro <a href="https://www.grafill.it/home/8965-2048-murature-umide-cause-rimedi.html"><i>Murature umide: cause e rimedi. Prevenzione e interventi di risanamento</i></a> (Grafill, 2026, ISBN 88-277-0530-8)&#8201;<span class="cit">[<a href="#f26">26</a>]</span>.
+  </p>
+
+  <div class="box sintesi">
+    <h3>In sintesi</h3>
+    <ul>
+      <li>Il radon è un gas radioattivo naturale che sale dal suolo. Secondo l'OMS causa tra il 3% e il 14% dei tumori polmonari, a seconda del Paese&#8201;<span class="cit">[<a href="#f1">1</a>]</span>.</li>
+      <li>In Italia il D.Lgs. 101/2020 fissa livelli di riferimento espressi come <b>media annua</b>: 300 Bq/m³ per le abitazioni esistenti e i luoghi di lavoro, 200 Bq/m³ per le abitazioni costruite dopo il 31 dicembre 2024&#8201;<span class="cit">[<a href="#f5">5</a>]</span>.</li>
+      <li>Non esiste un modo di stimare il radon di un edificio senza misurarlo: la misura di riferimento dura <b>un anno</b> (o più periodi consecutivi per un anno complessivo)&#8201;<span class="cit">[<a href="#f9">9</a>]</span>.</li>
+      <li>Le tecniche più efficaci agiscono sul suolo sotto l'edificio (depressurizzazione con pozzetto, ventilazione del vespaio). La sola sigillatura delle fessure non basta&#8201;<span class="cit">[<a href="#f13">13</a>,<a href="#f15">15</a>]</span>.</li>
+      <li>Ogni intervento si chiude con una nuova misura: è l'unico collaudo che conta.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3 style="margin-top:0">Indice</h3>
+    <ol class="toc">
+      <li><a href="#cose">Che cos'è il radon</a></li>
+      <li><a href="#salute">Perché è un problema di salute</a></li>
+      <li><a href="#ingresso">Come entra negli edifici</a></li>
+      <li><a href="#norme">Il quadro normativo</a></li>
+      <li><a href="#misura">Misurare prima di intervenire</a></li>
+      <li><a href="#mitigazione">Le tecniche di mitigazione</a></li>
+      <li><a href="#barriere">Membrane e barriere: il coefficiente di diffusione</a></li>
+      <li><a href="#nuovi">Nuove costruzioni e ristrutturazioni</a></li>
+      <li><a href="#interrati">Radon e umidità negli interrati</a></li>
+      <li><a href="#materiali">I materiali da costruzione</a></li>
+      <li><a href="#acqua">Il radon nell'acqua</a></li>
+      <li><a href="#errori">Errori frequenti e citazioni da evitare</a></li>
+      <li><a href="#checklist">Checklist per il professionista</a></li>
+      <li><a href="#fonti">Fonti</a></li>
+    </ol>
+  </div>
+
+  <!-- ===================================================== 1 -->
+  <h2 id="cose">1. Che cos'è il radon</h2>
+  <p>Il radon è un gas nobile radioattivo, senza colore, odore né sapore. Si forma di continuo nel terreno e nelle rocce dal decadimento dell'uranio: l'isotopo di interesse sanitario, il <b>radon-222</b>, è figlio del radio-226 nella catena dell'uranio-238. Esiste anche il radon-220 (detto <i>toron</i>), che appartiene alla catena del torio.</p>
+  <p>All'aperto il gas si disperde e la concentrazione resta bassa. In un ambiente chiuso, invece, può accumularsi: per questo il radon è un problema di <b>edifici</b>, non di territorio in senso stretto. A danneggiare i polmoni non è tanto il gas in sé quanto i suoi prodotti di decadimento a vita breve, particelle solide che si depositano nelle vie respiratorie.</p>
+  <p>La concentrazione si esprime in <b>becquerel per metro cubo (Bq/m³)</b>, cioè decadimenti al secondo in un metro cubo d'aria. Negli Stati Uniti si usa il picocurie per litro: 1 pCi/L corrisponde a 37 Bq/m³, quindi il livello d'azione EPA di 4 pCi/L equivale a circa 148 Bq/m³&#8201;<span class="cit">[<a href="#f13">13</a>]</span>.</p>
+
+  <!-- ===================================================== 2 -->
+  <h2 id="salute">2. Perché è un problema di salute</h2>
+  <p>Il radon è classificato come cancerogeno e, secondo l'Organizzazione Mondiale della Sanità, è la <b>seconda causa di tumore polmonare</b> dopo il fumo di sigaretta&#8201;<span class="cit">[<a href="#f1">1</a>]</span>. I dati principali:</p>
+  <ul>
+    <li><b>Quota di tumori polmonari attribuibile al radon:</b> tra il 3% e il 14%, a seconda della concentrazione media nazionale e della diffusione del fumo&#8201;<span class="cit">[<a href="#f1">1</a>]</span>.</li>
+    <li><b>Relazione dose-risposta:</b> il rischio cresce di circa il <b>16% ogni 100 Bq/m³</b> di concentrazione media di lungo periodo, con andamento lineare e senza una soglia al di sotto della quale il rischio si annulli&#8201;<span class="cit">[<a href="#f1">1</a>,<a href="#f3">3</a>]</span>.</li>
+    <li><b>Fumo e radon:</b> l'OMS stima che, a parità di esposizione, i fumatori corrano un rischio circa <b>25 volte</b> maggiore dei non fumatori&#8201;<span class="cit">[<a href="#f1">1</a>]</span>.</li>
+  </ul>
+  <div class="att">
+    <b class="t">Da dove viene il 16%</b>
+    Il valore deriva dall'analisi congiunta di 13 studi caso-controllo europei (Darby et al., 2005: 7.148 casi e 14.208 controlli). Riferito alla concentrazione <i>misurata</i>, l'aumento è dell'8% ogni 100 Bq/m³. Il 16% è la stima corretta per l'incertezza delle misure, cioè riferita alla concentrazione media reale di lungo periodo&#8201;<span class="cit">[<a href="#f2">2</a>,<a href="#f3">3</a>]</span>. Le due cifre non si contraddicono: descrivono la stessa relazione con due riferimenti diversi.
+  </div>
+  <p>Su questa base l'OMS raccomanda un livello di riferimento nazionale di <b>100 Bq/m³</b> e, dove non sia possibile, comunque <b>non superiore a 300 Bq/m³</b>. Secondo il manuale OMS, 300 Bq/m³ corrispondono a circa 10 mSv l'anno secondo i calcoli ICRP&#8201;<span class="cit">[<a href="#f2">2</a>]</span>.</p>
+
+  <!-- ===================================================== 3 -->
+  <h2 id="ingresso">3. Come entra negli edifici</h2>
+  <p>La sorgente principale è quasi sempre il <b>suolo sotto e intorno all'edificio</b>. Il gas del terreno entra per due meccanismi che si sommano:</p>
+  <ul>
+    <li><b>Convezione:</b> l'edificio riscaldato è in leggera depressione rispetto al terreno (effetto camino, vento, cappe ed estrattori). La depressione aspira il gas del suolo attraverso ogni discontinuità dell'involucro controterra.</li>
+    <li><b>Diffusione:</b> il gas attraversa lentamente anche i materiali integri, con una velocità che dipende dal materiale (vedi il <a href="#barriere">paragrafo sulle barriere</a>).</li>
+  </ul>
+  <p>Le vie d'ingresso tipiche sono le fessure della soletta controterra, il giunto tra soletta e muri perimetrali, i passaggi di tubazioni e cavi, i pozzetti, le canalizzazioni verticali e i muri interrati fessurati&#8201;<span class="cit">[<a href="#f15">15</a>]</span>. Contribuiscono in misura minore i <b>materiali da costruzione</b> che contengono radio (in Italia soprattutto tufi e altri materiali vulcanici, vedi il <a href="#materiali">paragrafo 10</a>) e l'<b>acqua</b> di falda usata in casa (<a href="#acqua">paragrafo 11</a>).</p>
+
+  <figure>
+    <svg viewBox="0 0 760 400" role="img" aria-labelledby="fig1t fig1d">
+      <title id="fig1t">Vie d'ingresso del radon in un locale seminterrato</title>
+      <desc id="fig1d">Sezione di un edificio con piano seminterrato: il gas del suolo entra da fessure della soletta, giunto soletta-muro, passaggi impiantistici e fessure del muro controterra, richiamato dalla depressione interna.</desc>
+      <defs>
+        <pattern id="suolo" width="14" height="14" patternUnits="userSpaceOnUse">
+          <rect width="14" height="14" fill="#d9c4a0"/><circle cx="3" cy="4" r="1.1" fill="#b89a6c"/><circle cx="10" cy="10" r="1.3" fill="#b89a6c"/>
+        </pattern>
+        <marker id="frn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B4530F"/></marker>
+        <marker id="fbl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E75B6"/></marker>
+      </defs>
+      <!-- cielo e terreno -->
+      <rect x="0" y="0" width="760" height="400" fill="#f4f8fc"/>
+      <rect x="0" y="150" width="760" height="250" fill="url(#suolo)"/>
+      <line x1="0" y1="150" x2="760" y2="150" stroke="#8a6d45" stroke-width="2"/>
+      <!-- scavo interno: locale seminterrato -->
+      <rect x="170" y="150" width="420" height="120" fill="#fbfbf8"/>
+      <!-- muri -->
+      <rect x="150" y="40" width="20" height="250" fill="#9aa4ad"/>
+      <rect x="590" y="40" width="20" height="250" fill="#9aa4ad"/>
+      <!-- solaio piano terra -->
+      <rect x="150" y="128" width="460" height="14" fill="#9aa4ad"/>
+      <!-- soletta controterra -->
+      <rect x="170" y="270" width="420" height="20" fill="#b7bec5"/>
+      <!-- copertura -->
+      <polygon points="130,40 380,4 630,40" fill="#7d8790"/>
+      <!-- interno piano terra -->
+      <rect x="170" y="40" width="420" height="88" fill="#ffffff"/>
+      <!-- fessura soletta -->
+      <path d="M300,270 l4,6 l-5,5 l5,9" stroke="#444" stroke-width="1.6" fill="none"/>
+      <!-- passaggio tubo -->
+      <rect x="455" y="200" width="10" height="110" fill="#6d7780"/>
+      <!-- fessura muro controterra -->
+      <path d="M590,190 l6,5 l-4,6 l8,6" stroke="#444" stroke-width="1.6" fill="none"/>
+
+      <!-- frecce radon -->
+      <path d="M302,345 C302,320 302,300 302,262" stroke="#B4530F" stroke-width="3" fill="none" marker-end="url(#frn)"/>
+      <path d="M190,345 C185,320 175,300 176,264" stroke="#B4530F" stroke-width="3" fill="none" marker-end="url(#frn)"/>
+      <path d="M470,350 C468,330 466,310 466,264" stroke="#B4530F" stroke-width="3" fill="none" marker-end="url(#frn)"/>
+      <path d="M690,215 C660,212 630,205 598,200" stroke="#B4530F" stroke-width="3" fill="none" marker-end="url(#frn)"/>
+      <path d="M560,360 C560,340 545,320 520,300" stroke="#B4530F" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#frn)"/>
+
+      <!-- depressione interna -->
+      <path d="M380,250 C380,210 380,170 380,150" stroke="#2E75B6" stroke-width="2.5" fill="none" marker-end="url(#fbl)"/>
+      <path d="M380,118 C380,95 380,75 380,55" stroke="#2E75B6" stroke-width="2.5" fill="none" marker-end="url(#fbl)"/>
+      <text x="370" y="190" font-size="13" fill="#1F4E79" font-family="Segoe UI,Roboto,sans-serif" text-anchor="end">aria calda che sale:</text>
+      <text x="370" y="206" font-size="13" fill="#1F4E79" font-family="Segoe UI,Roboto,sans-serif" text-anchor="end">depressione al piede</text>
+
+      <!-- etichette -->
+      <g font-family="Segoe UI,Roboto,sans-serif" font-size="13" fill="#22272b">
+        <rect x="236" y="352" width="132" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="244" y="368">1 fessura soletta</text>
+        <rect x="20" y="352" width="160" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="28" y="368">2 giunto soletta-muro</text>
+        <rect x="372" y="352" width="150" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="380" y="368">3 passaggio tubazione</text>
+        <rect x="616" y="226" width="136" height="40" rx="4" fill="#fff" opacity=".92"/>
+        <text x="624" y="242">4 fessura muro</text>
+        <text x="624" y="258">controterra</text>
+        <rect x="530" y="368" width="222" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="538" y="384">diffusione attraverso i materiali</text>
+        <text x="20" y="140" font-size="12" fill="#5A5A5A">piano campagna</text>
+        <text x="180" y="166" font-size="12" fill="#5A5A5A">locale seminterrato</text>
+      </g>
+    </svg>
+    <figcaption><b>Figura 1.</b> Vie d'ingresso del gas del suolo in un locale seminterrato (schema di principio). Le concentrazioni più alte si trovano di norma nei locali a contatto con il terreno; la depressione generata dall'edificio riscaldato richiama il gas attraverso ogni discontinuità.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../foto/704.jpg" alt="Tubazione che attraversa la soletta controterra in un foro non sigillato, con fessura al piede del muro" loading="lazy">
+    <figcaption><b>Figura 2.</b> Un attraversamento impiantistico non sigillato e una fessura al giunto tra soletta e muro: due delle vie d'ingresso più comuni. Immagine illustrativa dal <a href="../index.html#v704">catalogo, voce 704</a>.</figcaption>
+  </figure>
+
+  <p>La concentrazione cambia molto da un edificio all'altro, anche tra edifici vicini, e cambia nel tempo: di solito è più alta d'inverno, quando l'edificio è chiuso e riscaldato. Per questo ARPA Lombardia, per le abitazioni, suggerisce misure che coprano la stagione invernale, con punti di misura al piano terra, nella zona giorno e in quella notte&#8201;<span class="cit">[<a href="#f12">12</a>]</span>.</p>
+  <p>Nel catalogo le tre patologie collegate sono schedate come voci distinte: <a href="../index.html#v704">ingresso da difetti di tenuta del piano controterra (v704)</a>, <a href="../index.html#v705">accumulo in vespai e intercapedini non ventilati (v705)</a> ed <a href="../index.html#v706">esalazione dai materiali da costruzione (v706)</a>.</p>
+
+  <!-- ===================================================== 4 -->
+  <h2 id="norme">4. Il quadro normativo</h2>
+
+  <h3>Europa: la Direttiva 2013/59/Euratom</h3>
+  <p>La direttiva sulle norme fondamentali di sicurezza in radioprotezione impone agli Stati membri livelli di riferimento nazionali per il radon indoor. Il livello per la concentrazione media annua in aria <b>non può superare 300 Bq/m³</b> (art. 74). Per l'esposizione gamma dovuta ai materiali da costruzione fissa invece un livello di riferimento di <b>1 mSv l'anno</b> (art. 75), con l'indice di concentrazione di attività dell'Allegato VIII come strumento di screening&#8201;<span class="cit">[<a href="#f4">4</a>]</span>. L'art. 103 chiede a ogni Stato un piano d'azione nazionale per il radon.</p>
+
+  <h3>Italia: il D.Lgs. 101/2020</h3>
+  <p>La direttiva è recepita dal <b>D.Lgs. 31 luglio 2020, n. 101</b> (GU n. 201 del 12/08/2020, S.O. n. 29)&#8201;<span class="cit">[<a href="#f5">5</a>]</span>, modificato dal correttivo <b>D.Lgs. 25 novembre 2022, n. 203</b> (GU n. 2 del 03/01/2023)&#8201;<span class="cit">[<a href="#f6">6</a>]</span>. I punti che interessano chi progetta e chi costruisce:</p>
+
+  <div class="tscroll">
+  <table>
+    <tr><th>Ambito</th><th>Livello di riferimento (media annua)</th><th>Riferimento</th></tr>
+    <tr><td>Abitazioni esistenti</td><td class="num">300 Bq/m³</td><td>art. 12, c. 1</td></tr>
+    <tr><td>Abitazioni costruite dopo il 31/12/2024</td><td class="num">200 Bq/m³</td><td>art. 12, c. 1</td></tr>
+    <tr><td>Luoghi di lavoro</td><td class="num">300 Bq/m³</td><td>art. 12, c. 1</td></tr>
+  </table>
+  </div>
+  <p>Un <b>livello di riferimento</b> non è un limite di legge oltre il quale l'edificio diventa "fuori norma". È il valore sopra il quale l'esposizione è considerata inappropriata e vanno adottate azioni di riduzione, ottimizzando la protezione&#8201;<span class="cit">[<a href="#f4">4</a>]</span>.</p>
+
+  <p><b>Aree prioritarie.</b> Le Regioni e le Province autonome individuano le aree prioritarie (art. 11). Il PNAR le definisce come le zone in cui la stima della percentuale di edifici sopra 300 Bq/m³ supera il 15%&#8201;<span class="cit">[<a href="#f12">12</a>]</span>. La Lombardia, per esempio, ha approvato la prima individuazione con la DGR XII/508 del 26/06/2023&#8201;<span class="cit">[<a href="#f12">12</a>]</span>.</p>
+
+  <p><b>Luoghi di lavoro</b> (artt. 16-17). Sono interessati i luoghi di lavoro sotterranei, i locali semisotterranei e al piano terra nelle aree prioritarie, gli stabilimenti termali e le tipologie individuate dal PNAR. In generale le misure vanno completate entro 24 mesi. Per i locali semisotterranei e al piano terra il correttivo del 2022 ha introdotto un termine di 18 mesi dall'individuazione delle aree prioritarie (art. 17, c. 1-bis). Se la media annua supera il livello di riferimento, l'esercente deve adottare misure correttive, completarle entro due anni dalla relazione tecnica e verificarne l'efficacia con una nuova misurazione. Per mantenere l'efficacia nel tempo, le misure vanno ripetute ogni quattro anni&#8201;<span class="cit">[<a href="#f5">5</a>,<a href="#f6">6</a>]</span>.</p>
+
+  <p><b>Esperto in interventi di risanamento radon</b> (art. 15 e Allegato II). Gli interventi nei luoghi di lavoro sono progettati da questa figura. Il testo vigente, come modificato dal D.Lgs. 203/2022, richiede tre cose&#8201;<span class="cit">[<a href="#f6">6</a>,<a href="#f10">10</a>]</span>:</p>
+  <ul>
+    <li>l'abilitazione professionale alla progettazione di opere edili, con iscrizione all'albo;</li>
+    <li>un corso di formazione di 60 ore con verifica finale, organizzato da enti pubblici, università od ordini professionali;</li>
+    <li>un aggiornamento ogni tre anni, di almeno 4 ore.</li>
+  </ul>
+
+  <p><b>Piano Nazionale d'Azione per il Radon 2023-2032 (PNAR).</b> È adottato con DPCM 11 gennaio 2024 (GU Serie Generale n. 43 del 21/02/2024, S.O. n. 10)&#8201;<span class="cit">[<a href="#f7">7</a>]</span>. Tra gli obiettivi c'è la verifica che nelle abitazioni costruite dopo il 31/12/2024 la concentrazione sia inferiore a 200 Bq/m³&#8201;<span class="cit">[<a href="#f12">12</a>]</span>. Il piano dà indirizzi e strategie, non prescrive tecniche costruttive.</p>
+
+  <p><b>Appalti pubblici: i CAM edilizia.</b> Il DM 24 novembre 2025 (CAM edilizia, in vigore dal 2 febbraio 2026) chiede, per nuove costruzioni e ristrutturazioni, un livello massimo di 200 Bq/m³ come media annua, <b>indipendentemente dalla zona</b> in cui ricade l'edificio. La verifica si fa a fine lavori, con la misura annuale secondo l'Allegato II del D.Lgs. 101/2020 e una relazione tecnica finale&#8201;<span class="cit">[<a href="#f22">22</a>]</span>.</p>
+
+  <p><b>Regolamenti regionali e comunali.</b> Diverse Regioni hanno linee guida per la prevenzione negli edifici. In Lombardia le "Linee guida per la prevenzione delle esposizioni al gas radon in ambienti indoor" sono state aggiornate con la DGR XII/5469 del 09/12/2025&#8201;<span class="cit">[<a href="#f11">11</a>]</span>. Prima di progettare conviene sempre verificare il regolamento edilizio del Comune.</p>
+
+  <div class="att">
+    <b class="t">Riferimenti internazionali di confronto</b>
+    OMS: 100 Bq/m³, e comunque non oltre 300&#8201;<span class="cit">[<a href="#f2">2</a>]</span>. Stati Uniti (EPA): livello d'azione di 4 pCi/L, circa 148 Bq/m³&#8201;<span class="cit">[<a href="#f13">13</a>]</span>. I valori non sono confrontabili alla lettera: cambiano il tipo di soglia, il protocollo di misura e la sua durata.
+  </div>
+
+  <!-- ===================================================== 5 -->
+  <h2 id="misura">5. Misurare prima di intervenire</h2>
+  <p>È la regola che fa risparmiare più denaro: <b>non si progetta una mitigazione senza una misura</b>. Le mappe regionali, comprese quelle delle aree prioritarie, indicano la probabilità che gli edifici di una zona superino una soglia. Non dicono quanto radon c'è nel singolo edificio, che dipende soprattutto da come l'edificio è costruito e da come è usato.</p>
+
+  <h3>La misura di riferimento: un anno, con rivelatori passivi</h3>
+  <ul>
+    <li><b>Durata:</b> la media annua richiesta dalla legge si ottiene con una misura di un anno, oppure con più periodi consecutivi per un anno complessivo&#8201;<span class="cit">[<a href="#f9">9</a>]</span>.</li>
+    <li><b>Strumenti:</b> i rivelatori passivi a tracce nucleari, i più diffusi in Italia nei tipi CR-39 e LR115. Sono piccoli, si posizionano nei locali abitati e vengono letti in laboratorio. L'ISS indica che il costo di una singola misura è in genere di qualche decina di euro&#8201;<span class="cit">[<a href="#f9">9</a>]</span>.</li>
+    <li><b>Norma tecnica:</b> la misura integrata con campionamento passivo è descritta dalla <b>ISO 11665-4:2021</b>, per periodi da pochi giorni a un anno&#8201;<span class="cit">[<a href="#f16">16</a>]</span>.</li>
+    <li><b>Chi la esegue:</b> per gli obblighi di legge servono servizi di dosimetria idonei. Per informazioni e misure il primo riferimento è l'ARPA/APPA della propria Regione&#8201;<span class="cit">[<a href="#f9">9</a>]</span>.</li>
+  </ul>
+
+  <h3>Le misure brevi e la diagnosi delle vie d'ingresso</h3>
+  <p>Le misure di breve durata e i monitor in continuo sono utili per lo screening e, soprattutto, per la <b>diagnosi</b>. Servono a capire da dove entra il gas, come varia tra giorno e notte e come risponde all'accensione di un ventilatore. L'ISS ricorda però che la verifica finale di un risanamento va fatta con una misura annuale a rivelatori passivi&#8201;<span class="cit">[<a href="#f9">9</a>]</span>.</p>
+  <p>La <b>ISO 11665-8:2019</b> descrive proprio questo percorso negli edifici: l'indagine iniziale per stimare la media annua, l'indagine aggiuntiva per individuare sorgenti e vie d'ingresso, e il controllo dopo la mitigazione. La norma dichiara di non occuparsi della diagnosi tecnica dell'edificio né della prescrizione dei lavori&#8201;<span class="cit">[<a href="#f16">16</a>]</span>, che restano compito del tecnico. Per il gas nel terreno esiste una parte dedicata, la ISO 11665-11:2016 (campionamento in profondità)&#8201;<span class="cit">[<a href="#f16">16</a>]</span>.</p>
+
+  <div class="cant">
+    <b class="t">Dal cantiere</b>
+    In un interrato la diagnosi del radon e quella dell'umidità si somigliano più di quanto sembri: in entrambi i casi si cercano le discontinuità dell'involucro controterra. Una mappatura accurata di fessure, giunti, pozzetti e passaggi impiantistici, fatta prima di scegliere la tecnica, è la stessa che serve per l'impermeabilizzazione. È il momento in cui i due problemi si risolvono insieme, o si moltiplicano.
+  </div>
+
+  <!-- ===================================================== 6 -->
+  <h2 id="mitigazione">6. Le tecniche di mitigazione</h2>
+  <p>Le tecniche si dividono in tre famiglie. Quelle che <b>agiscono sul suolo</b> invertono o riducono la differenza di pressione tra terreno ed edificio, e sono di norma le più efficaci. Quelle che <b>ventilano</b> diluiscono il gas. Quelle che <b>sigillano</b> riducono le vie d'ingresso. ARPAT ha pubblicato una scheda tecnica per ciascuna tecnica&#8201;<span class="cit">[<a href="#f15">15</a>]</span>: la tabella riporta l'efficacia dichiarata dalle schede consultate.</p>
+
+  <div class="tscroll">
+  <table>
+    <tr><th>Tecnica</th><th>Quando si usa</th><th>Efficacia indicata</th><th>Note</th></tr>
+    <tr><td><b>Depressurizzazione del suolo con pozzetto esterno</b> (scheda 6)</td><td>Edifici senza vespaio, su platea</td><td class="num">70-95%</td><td>Per ARPAT è il sistema più comune ed efficace negli edifici su platea. Ventilatore adatto all'esterno, scarico lontano dalle aperture.</td></tr>
+    <tr><td><b>Ventilazione naturale o forzata del vespaio</b> (scheda 2)</td><td>Edifici con vespaio o intercapedine</td><td class="num">60-90%</td><td>Bocchette di almeno 1500 mm² per metro di muro perimetrale, su lati opposti. Va sigillato il pavimento sopra il vespaio.</td></tr>
+    <tr><td><b>Pressurizzazione del suolo</b> (scheda 8)</td><td>Terreni molto permeabili</td><td class="num">50-90%</td><td>Richiede la sigillatura sistematica delle aperture tra suolo e pavimento.</td></tr>
+    <tr><td><b>Ventilazione delle cantine</b> (scheda 3)</td><td>Cantine e interrati non abitati</td><td class="num">circa 50%</td><td>Le porte verso i piani abitati devono essere a tenuta d'aria.</td></tr>
+    <tr><td><b>Sigillatura</b> di canalizzazioni, crepe, giunti e impianti (scheda 1)</td><td>Sempre, come complemento</td><td class="num">10-60%</td><td>Da sola non basta, ma migliora tutte le altre tecniche.</td></tr>
+    <tr><td><b>Ventilazione degli ambienti interni</b> (scheda 10)</td><td>Soluzione di supporto</td><td class="num">discreta, poco persistente</td><td>Va dimensionata con cura: una depressione eccessiva può <i>aumentare</i> l'afflusso dal suolo.</td></tr>
+  </table>
+  </div>
+  <p style="font-size:14px;color:var(--grigio)">Le altre schede ARPAT riguardano la depressurizzazione con pozzetto sotto l'edificio, l'estrazione dall'intercapedine sotto il pavimento, la ventilazione delle condutture di drenaggio, la pressurizzazione dell'intero edificio e la ventilazione con climatizzazione e recupero di calore. Sono tutte raccolte nella pagina <a href="https://www.arpat.toscana.it/radon-cosa-fare/">"Radon: cosa fare"</a>; i valori di efficacia vanno letti direttamente sulle schede.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 380" role="img" aria-labelledby="fig3t fig3d">
+      <title id="fig3t">Depressurizzazione del suolo con pozzetto (schema di principio)</title>
+      <desc id="fig3d">Un pozzetto ricavato nel materiale permeabile sotto la soletta è collegato con una tubazione a un ventilatore esterno; il ventilatore mantiene in depressione il suolo sotto l'edificio e scarica il gas in alto, lontano da finestre e aperture.</desc>
+      <defs>
+        <pattern id="suolo2" width="14" height="14" patternUnits="userSpaceOnUse">
+          <rect width="14" height="14" fill="#d9c4a0"/><circle cx="3" cy="4" r="1.1" fill="#b89a6c"/><circle cx="10" cy="10" r="1.3" fill="#b89a6c"/>
+        </pattern>
+        <pattern id="ghiaia" width="12" height="10" patternUnits="userSpaceOnUse">
+          <rect width="12" height="10" fill="#cfcfc6"/><circle cx="3" cy="3" r="2.4" fill="#a9a99e"/><circle cx="9" cy="7" r="2.2" fill="#b5b5aa"/>
+        </pattern>
+        <marker id="frn2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B4530F"/></marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="380" fill="#f4f8fc"/>
+      <rect x="0" y="230" width="760" height="150" fill="url(#suolo2)"/>
+      <!-- edificio -->
+      <rect x="120" y="70" width="20" height="170" fill="#9aa4ad"/>
+      <rect x="520" y="70" width="20" height="170" fill="#9aa4ad"/>
+      <polygon points="100,70 330,30 560,70" fill="#7d8790"/>
+      <rect x="140" y="70" width="380" height="146" fill="#fff"/>
+      <!-- strato permeabile e soletta -->
+      <rect x="140" y="230" width="380" height="26" fill="url(#ghiaia)"/>
+      <rect x="140" y="216" width="380" height="14" fill="#b7bec5"/>
+      <line x1="0" y1="230" x2="120" y2="230" stroke="#8a6d45" stroke-width="2"/>
+      <line x1="540" y1="230" x2="760" y2="230" stroke="#8a6d45" stroke-width="2"/>
+      <!-- pozzetto -->
+      <ellipse cx="330" cy="262" rx="46" ry="20" fill="#e9e3d6" stroke="#8a8a80" stroke-width="1.5"/>
+      <!-- tubazione: dal pozzetto sotto soletta verso esterno e in alto -->
+      <path d="M330,252 L330,240 L560,240 L600,240 L600,150" stroke="#6d7780" stroke-width="10" fill="none" stroke-linejoin="round"/>
+      <!-- ventilatore -->
+      <rect x="582" y="120" width="36" height="34" rx="5" fill="#1F4E79"/>
+      <circle cx="600" cy="137" r="11" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M600,126 L600,148 M589,137 L611,137" stroke="#fff" stroke-width="2"/>
+      <path d="M600,120 L600,22" stroke="#6d7780" stroke-width="10" fill="none"/>
+      <path d="M600,22 C600,10 600,8 600,4" stroke="#B4530F" stroke-width="2.5" fill="none" marker-end="url(#frn2)"/>
+      <!-- frecce gas nel suolo verso il pozzetto -->
+      <path d="M190,320 C220,300 260,282 290,270" stroke="#B4530F" stroke-width="2.6" fill="none" marker-end="url(#frn2)"/>
+      <path d="M470,320 C440,300 400,282 372,270" stroke="#B4530F" stroke-width="2.6" fill="none" marker-end="url(#frn2)"/>
+      <path d="M330,350 C330,320 330,300 330,284" stroke="#B4530F" stroke-width="2.6" fill="none" marker-end="url(#frn2)"/>
+      <path d="M180,246 C220,250 260,256 286,260" stroke="#B4530F" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#frn2)"/>
+      <path d="M490,246 C450,250 400,256 376,260" stroke="#B4530F" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#frn2)"/>
+      <!-- etichette -->
+      <g font-family="Segoe UI,Roboto,sans-serif" font-size="13" fill="#22272b">
+        <rect x="628" y="114" width="124" height="40" rx="4" fill="#fff" opacity=".92"/>
+        <text x="636" y="130">ventilatore</text>
+        <text x="636" y="146">(funz. continuo)</text>
+        <rect x="614" y="22" width="140" height="40" rx="4" fill="#fff" opacity=".92"/>
+        <text x="622" y="38">scarico in alto, lontano</text>
+        <text x="622" y="54">da finestre e aperture</text>
+        <rect x="232" y="292" width="196" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="240" y="308">pozzetto sotto la soletta</text>
+        <rect x="148" y="176" width="224" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="156" y="192">soletta con giunti sigillati</text>
+        <line x1="200" y1="198" x2="200" y2="218" stroke="#5A5A5A" stroke-width="1"/>
+        <rect x="380" y="176" width="134" height="22" rx="4" fill="#fff" opacity=".92"/>
+        <text x="388" y="192">strato permeabile</text>
+        <line x1="470" y1="198" x2="470" y2="240" stroke="#5A5A5A" stroke-width="1"/>
+        <text x="20" y="360" font-size="12" fill="#5A5A5A">il suolo sotto l'edificio viene tenuto in depressione</text>
+      </g>
+    </svg>
+    <figcaption><b>Figura 3.</b> Depressurizzazione del suolo con pozzetto: schema di principio, non di progetto. Il pozzetto può stare sotto l'edificio o all'esterno, collegato al suolo sotto le fondazioni (schede ARPAT 5 e 6). L'EPA riporta che sistemi di questo tipo possono ridurre il radon fino al 99%&#8201;<span class="cit">[<a href="#f13">13</a>]</span>; ARPAT indica per il pozzetto esterno un'efficacia del 70-95%&#8201;<span class="cit">[<a href="#f15">15</a>]</span>.</figcaption>
+  </figure>
+
+  <h3>Perché la sigillatura da sola non basta</h3>
+  <p>L'EPA statunitense non raccomanda la sigillatura come unico intervento, perché da sola non ha mostrato riduzioni significative e costanti. Raccomanda però di sigillare le crepe, perché limita il flusso e rende più efficaci ed economiche le altre tecniche&#8201;<span class="cit">[<a href="#f13">13</a>]</span>. ARPAT, come visto, indica un'efficacia molto variabile, dal 10 al 60%&#8201;<span class="cit">[<a href="#f15">15</a>]</span>. In pratica: si sigilla <b>sempre</b>, ma insieme a una tecnica che agisce sul suolo o sulla ventilazione.</p>
+
+  <h3>La verifica: una nuova misura</h3>
+  <p>L'efficacia si dimostra solo misurando dopo l'intervento: per i luoghi di lavoro lo prescrive il D.Lgs. 101/2020&#8201;<span class="cit">[<a href="#f5">5</a>]</span>, e per la verifica finale l'ISS indica la misura annuale&#8201;<span class="cit">[<a href="#f9">9</a>]</span>. Nei sistemi attivi conviene prevedere un indicatore di funzionamento del ventilatore (manometro o allarme), perché se il ventilatore si ferma l'impianto smette di proteggere senza che nessuno se ne accorga.</p>
+
+  <!-- ===================================================== 7 -->
+  <h2 id="barriere">7. Membrane e barriere: il coefficiente di diffusione</h2>
+  <p>Una membrana "anti-radon" si giudica su un numero: il <b>coefficiente di diffusione del radon D</b>, in m²/s, che misura quanto velocemente il gas attraversa il materiale. La misura sulle membrane impermeabili è descritta dalla specifica tecnica <b>ISO/TS 11665-13</b>, oggi nell'edizione <b>2025</b>. L'edizione 2017 è stata ritirata il 3 dicembre 2025&#8201;<span class="cit">[<a href="#f17">17</a>]</span>. Già l'edizione 2017 dichiarava di non essere applicabile ai materiali porosi, nei quali la diffusione dipende da porosità e umidità&#8201;<span class="cit">[<a href="#f17">17</a>]</span>.</p>
+  <p>Lo studio di riferimento è quello di Jiránek e Kotrbatá su 360 impermeabilizzanti in commercio in Europa, divisi in 26 categorie chimiche&#8201;<span class="cit">[<a href="#f18">18</a>]</span>:</p>
+  <ul>
+    <li>i coefficienti variano di <b>otto ordini di grandezza</b>, da 10⁻¹⁵ a 10⁻⁸ m²/s;</li>
+    <li>i valori più bassi, cioè le barriere migliori, sono delle <b>membrane bituminose con supporto in alluminio</b> e delle membrane in EVA;</li>
+    <li>i valori più alti sono della bentonite sodica, delle membrane in gomma EPDM e dei rivestimenti polimero-cementizi;</li>
+    <li>PVC flessibile, HDPE, LDPE, polipropilene e membrane bituminose comuni stanno indicativamente tra 3·10⁻¹² e 3·10⁻¹¹ m²/s;</li>
+    <li>il coefficiente può servire anche a verificare la tenuta all'aria dei giunti.</li>
+  </ul>
+  <div class="att">
+    <b class="t">La categoria non basta: serve il dato del prodotto</b>
+    Le categorie chimiche danno un ordine di grandezza, non il valore di uno specifico prodotto: lo stesso polimero, in formulazioni o spessori diversi, si comporta in modo diverso. In capitolato va chiesto il <b>coefficiente di diffusione misurato</b> secondo ISO/TS 11665-13, con il rapporto di prova del laboratorio, e va verificato come sono trattati sormonti, risvolti e attraversamenti.
+  </div>
+
+  <h3>Il caso del vetro cellulare</h3>
+  <p>Il vetro cellulare è spesso presentato come "anti-radon". Un programma di prove commissionato dal produttore FOAMGLAS, coordinato dal laboratorio LaRUC dell'Università di Cantabria con laboratori di Svezia e Repubblica Ceca, ha misurato su quattro tipi di pannello coefficienti dell'ordine di <b>10⁻¹¹ m²/s</b>. Lo stesso rapporto segnala incertezze del 20-50% e un numero di campioni troppo piccolo per confrontare statisticamente i prodotti&#8201;<span class="cit">[<a href="#f19">19</a>]</span>.</p>
+  <p>Il punto critico non è il pannello ma il <b>sistema</b>. Un altro produttore di vetro cellulare, BELGLAS, scrive che i giunti in bitume sono l'unico punto debole, che vanno ridotti con lastre di grande formato, e che la <b>posa a secco protegge solo minimamente</b> dal radon&#8201;<span class="cit">[<a href="#f20">20</a>]</span>. Sono fonti commerciali, da leggere come tali, ma il principio vale per qualunque barriera. Un materiale con un D basso non serve se i giunti, i risvolti e i passaggi impiantistici non sono continui.</p>
+
+  <!-- ===================================================== 8 -->
+  <h2 id="nuovi">8. Nuove costruzioni e ristrutturazioni</h2>
+  <p>La prevenzione in fase di progetto costa molto meno di un risanamento a edificio finito. L'OMS indica tra le azioni chiave codici edilizi che richiedano misure di prevenzione negli edifici in costruzione&#8201;<span class="cit">[<a href="#f2">2</a>]</span>. Le guide tecniche di riferimento sono la IAEA SSG-32 (2015), che tratta anche i metodi costruttivi preventivi e le misure di rimedio&#8201;<span class="cit">[<a href="#f14">14</a>]</span>, la BRE BR 211 (edizione 2023) sulle misure di protezione nei nuovi edifici&#8201;<span class="cit">[<a href="#f21">21</a>]</span> e, a livello regionale, le linee guida come quelle lombarde&#8201;<span class="cit">[<a href="#f11">11</a>]</span>.</p>
+  <p>In un edificio nuovo, o in una ristrutturazione che rifà il piano controterra, le scelte sono in sostanza tre:</p>
+  <ol>
+    <li><b>Un piano controterra a tenuta di gas:</b> barriera con coefficiente di diffusione documentato, continua su sormonti e risvolti, e sigillatura di tutti i passaggi impiantistici.</li>
+    <li><b>Uno strato permeabile ventilabile</b> sotto il piano: vespaio aerato o strato drenante.</li>
+    <li><b>La predisposizione di un sistema attivabile:</b> pozzetto o tubazioni di captazione posati prima del getto e collegati a un punto accessibile dall'esterno. Se la misura a fine lavori risulta alta, basta installare un ventilatore, senza demolire pavimenti.</li>
+  </ol>
+  <p>Negli appalti pubblici la questione non è facoltativa: i CAM edilizia fissano l'obiettivo di 200 Bq/m³ con misura a fine lavori in tutto il territorio&#8201;<span class="cit">[<a href="#f22">22</a>]</span>. Per le abitazioni costruite dopo il 31/12/2024 il livello di riferimento è comunque 200 Bq/m³&#8201;<span class="cit">[<a href="#f5">5</a>]</span>.</p>
+
+  <!-- ===================================================== 9 -->
+  <h2 id="interrati">9. Radon e umidità negli interrati</h2>
+  <p>Chi lavora sugli interrati incontra il radon anche quando non lo sta cercando. Le vie del gas sono quasi sempre le stesse dell'acqua: fessure, giunti di ripresa, attraversamenti. Ne seguono alcune conseguenze pratiche.</p>
+  <ul>
+    <li><b>Il vespaio aerato fa due lavori.</b> Allontana l'umidità e diluisce il gas del suolo. La ventilazione del vespaio è anche la scheda 2 di ARPAT, con la stessa indicazione di almeno 1500 mm² di aperture per metro di muro perimetrale&#8201;<span class="cit">[<a href="#f15">15</a>]</span>. Bocchette ostruite o sottodimensionate peggiorano entrambi i problemi.</li>
+    <li><b>Un'impermeabilizzazione non è automaticamente una barriera al radon.</b> Lo diventa solo se il materiale ha un coefficiente di diffusione basso e documentato e se il sistema è continuo (paragrafo 7). Le membrane bentonitiche e i rivestimenti polimero-cementizi, per esempio, stanno tra i materiali con i valori più alti&#8201;<span class="cit">[<a href="#f18">18</a>]</span>.</li>
+    <li><b>La barriera chimica contro la risalita capillare</b> è progettata per interrompere il trasporto d'acqua nella muratura, non il passaggio di un gas. Il suo effetto sul radon non va dato per scontato: si verifica con la misura.</li>
+    <li><b>La ventilazione meccanica va bilanciata.</b> Un sistema che estrae aria senza immetterne mette il locale in depressione e può aumentare l'afflusso di radon dal suolo&#8201;<span class="cit">[<a href="#f15">15</a>]</span>. Nei seminterrati è un errore comune.</li>
+    <li><b>Il recupero abitativo dei seminterrati</b> porta persone a vivere nei locali dove le concentrazioni sono di norma più alte. È il caso in cui la misura annuale, prima e dopo i lavori, è più indispensabile.</li>
+  </ul>
+
+  <!-- ===================================================== 10 -->
+  <h2 id="materiali">10. I materiali da costruzione</h2>
+  <p>Tutti i materiali di origine minerale contengono piccole quantità di radionuclidi naturali (radio-226, torio-232, potassio-40). Producono due effetti distinti, che la legge tratta separatamente: la <b>radiazione gamma</b> emessa dal materiale e il <b>radon esalato</b> dal materiale.</p>
+  <h3>Che cosa chiede il D.Lgs. 101/2020</h3>
+  <p>L'art. 29 e l'Allegato II (Sezione II-ter) individuano i materiali da controllare&#8201;<span class="cit">[<a href="#f5">5</a>,<a href="#f6">6</a>]</span>:</p>
+  <ul>
+    <li><b>materiali naturali:</b> alum-shale e materiali di origine ignea come granitoidi, porfidi, <b>tufo</b>, <b>pozzolana</b> e lava;</li>
+    <li><b>materiali con residui industriali:</b> ceneri volanti, fosfogesso, scorie di fosforo, stagno e rame, fanghi rossi e residui della produzione dell'acciaio.</li>
+  </ul>
+  <p>Chi immette questi materiali sul mercato ne misura le concentrazioni di attività e calcola l'<b>indice di concentrazione di attività</b>:</p>
+  <div class="formula">I = C<sub>Ra-226</sub>/300 + C<sub>Th-232</sub>/200 + C<sub>K-40</sub>/3000 &nbsp;&nbsp;(C in Bq/kg)</div>
+  <p>Un indice pari a 1 è uno strumento di screening conservativo per individuare i materiali che possono far superare il livello di riferimento di <b>1 mSv l'anno</b> per la radiazione gamma in ambienti chiusi&#8201;<span class="cit">[<a href="#f4">4</a>,<a href="#f5">5</a>]</span>. Se l'indice è più alto servono valutazioni di dose più accurate. L'indice riguarda la sola radiazione gamma: il radon esalato dai materiali ha una disciplina a parte.</p>
+
+  <h3>Il caso italiano: tufi e materiali vulcanici</h3>
+  <p>Il PNAR 2023-2032 indica tra i materiali lapidei più radioattivi in Italia i materiali lavici del Vesuvio, la pozzolana, il peperino laziale e il tufo campano. Ricorda inoltre che nelle aree di origine vulcanica è stata osservata un'influenza dei materiali sulla concentrazione indoor&#8201;<span class="cit">[<a href="#f7">7</a>]</span>. Nel Piano Nazionale Radon del 2002, 46 campioni di tufo davano un radio-226 medio di 209 Bq/kg (tra 136 e 316), contro 29 Bq/kg dei laterizi e 89 del granito&#8201;<span class="cit">[<a href="#f8">8</a>]</span>. Sono dati datati, ma indicano l'ordine di grandezza. Per un quadro europeo aggiornato si può partire dal database di Trevisi et al. (circa 10.000 campioni)&#8201;<span class="cit">[<a href="#f23">23</a>]</span>.</p>
+  <p>In pratica: in un edificio in tufo con radon alto anche ai piani superiori, lontano dal terreno, la sorgente può essere il materiale e non il suolo. Cambia la strategia: la depressurizzazione del suolo serve poco, contano la ventilazione e, se serve, il trattamento delle superfici. Anche qui la diagnosi viene prima della scelta.</p>
+
+  <!-- ===================================================== 11 -->
+  <h2 id="acqua">11. Il radon nell'acqua</h2>
+  <p>Le acque sotterranee possono contenere radon, che si libera nell'aria durante l'uso domestico (docce, lavelli). Secondo l'ISS l'esposizione al radon disciolto nell'acqua avviene per circa il 90% per inalazione e solo per il 10% per ingestione&#8201;<span class="cit">[<a href="#f24">24</a>]</span>.</p>
+  <p>Per le acque destinate al consumo umano il <b>D.Lgs. 28/2016</b> fissa un valore di parametro di <b>100 Bq/L</b> e un livello di riferimento di 1000 Bq/L, oltre il quale le misure correttive sono giustificate per motivi di radioprotezione. La conformità si valuta sulle medie annue per zona di fornitura, non sulle singole misure. Nel primo programma di controllo nazionale (2018-2020) il superamento è risultato raro&#8201;<span class="cit">[<a href="#f24">24</a>]</span>. Chi usa un pozzo privato in zone a rischio fa bene a farlo analizzare.</p>
+
+  <!-- ===================================================== 12 -->
+  <h2 id="errori">12. Errori frequenti e citazioni da evitare</h2>
+  <ul>
+    <li><b>Fidarsi della mappa.</b> La mappa indica una probabilità di zona, non il valore del singolo edificio. Si misura sempre.</li>
+    <li><b>Misurare pochi giorni d'estate</b> e trarne una conclusione. Il riferimento di legge è la media annua.</li>
+    <li><b>Sigillare e basta.</b> Da sola la sigillatura è incostante (10-60%)&#8201;<span class="cit">[<a href="#f15">15</a>,<a href="#f13">13</a>]</span>.</li>
+    <li><b>Chiamare "anti-radon" un prodotto senza il dato.</b> Senza il coefficiente di diffusione misurato e un sistema di giunti continuo, la parola non ha valore tecnico.</li>
+    <li><b>Estrarre aria da un seminterrato senza immetterne</b>: la depressione richiama il gas&#8201;<span class="cit">[<a href="#f15">15</a>]</span>.</li>
+    <li><b>Chiudere il cantiere senza la misura finale.</b> Senza una nuova misura non si sa se l'intervento ha funzionato.</li>
+  </ul>
+  <div class="err">
+    <b class="t">Citazioni che circolano e non vanno usate</b>
+    <ul style="margin:6px 0 0">
+      <li><b>"UNI/TS 11291 – Radon, tecniche di mitigazione":</b> la serie UNI/TS 11291 riguarda i <i>sistemi di misurazione del gas</i> (contatori e telelettura sulle reti gas) e non ha nulla a che vedere con il radon&#8201;<span class="cit">[<a href="#f25">25</a>]</span>.</li>
+      <li><b>"ISO/TS 11665-13:2017"</b> come norma corrente: è stata ritirata il 03/12/2025 e sostituita dalla ISO/TS 11665-13:2025&#8201;<span class="cit">[<a href="#f17">17</a>]</span>.</li>
+      <li><b>"300 Bq/m³ per tutte le abitazioni":</b> per le abitazioni costruite dopo il 31/12/2024 il livello è 200 Bq/m³&#8201;<span class="cit">[<a href="#f5">5</a>]</span>.</li>
+      <li><b>"Esperto radon = corso universitario di 60 ore":</b> è la formulazione originaria del 2020. Il testo vigente, dopo il D.Lgs. 203/2022, chiede abilitazione alla progettazione di opere edili, corso di 60 ore con verifica finale e aggiornamento triennale&#8201;<span class="cit">[<a href="#f6">6</a>]</span>.</li>
+      <li><b>"DGR Lombardia XII/508/2023 = linee guida radon":</b> quella delibera individua le aree prioritarie. Le linee guida sono state aggiornate con la DGR XII/5469 del 09/12/2025&#8201;<span class="cit">[<a href="#f11">11</a>,<a href="#f12">12</a>]</span>.</li>
+    </ul>
+  </div>
+
+  <!-- ===================================================== 13 -->
+  <h2 id="checklist">13. Checklist per il professionista</h2>
+  <ul class="check">
+    <li>Verificare se il Comune ricade in area prioritaria e che cosa prevede il regolamento edilizio comunale.</li>
+    <li>Misurare per un anno (o periodi consecutivi per un anno complessivo) nei locali più bassi abitati, con un servizio di dosimetria idoneo.</li>
+    <li>Se la media supera il livello di riferimento, fare un'indagine aggiuntiva: vie d'ingresso, monitor in continuo, prove con ventilatore.</li>
+    <li>Rilevare la tipologia del piano controterra (vespaio, platea, terreno) e scegliere la tecnica di conseguenza.</li>
+    <li>Nei luoghi di lavoro, affidare il progetto a un esperto in interventi di risanamento radon.</li>
+    <li>Per le barriere, pretendere il coefficiente di diffusione misurato secondo ISO/TS 11665-13 e curare la continuità di giunti e passaggi.</li>
+    <li>Sigillare sempre, ma insieme a una tecnica che agisca sul suolo o sulla ventilazione.</li>
+    <li>Prevedere un indicatore di funzionamento sui sistemi attivi.</li>
+    <li>Chiudere con una nuova misura annuale e ripeterla nel tempo, o dopo lavori che modificano l'involucro o gli impianti.</li>
+  </ul>
+
+  <!-- ===================================================== FONTI -->
+  <h2 id="fonti">Fonti</h2>
+  <p style="font-size:14px;color:var(--grigio)">Tutte le fonti sono pubbliche e consultabili. Le fonti dei produttori sono segnalate come tali. Le norme UNI, ISO ed EN vanno consultate nel testo ufficiale, acquistabile presso gli enti di normazione.</p>
+  <ol class="fonti">
+    <li id="f1"><span class="tag t-int">OMS</span> World Health Organization, <i>Radon</i> (fact sheet). <a href="https://www.who.int/news-room/fact-sheets/detail/radon-and-health">who.int/news-room/fact-sheets/detail/radon-and-health</a></li>
+    <li id="f2"><span class="tag t-int">OMS</span> WHO, <i>WHO Handbook on Indoor Radon: A Public Health Perspective</i>, 2009. <a href="https://www.who.int/publications/i/item/9789241547673">who.int/publications/i/item/9789241547673</a>; capitoli su NCBI Bookshelf: <a href="https://www.ncbi.nlm.nih.gov/books/NBK143219/">effetti sulla salute</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK143220/">sintesi</a>.</li>
+    <li id="f3"><span class="tag t-int">Studio</span> Darby S. et al., <i>Radon in homes and risk of lung cancer: collaborative analysis of individual data from 13 European case-control studies</i>, BMJ, 2005, 330:223. Sintesi e discussione in <a href="https://www.ncbi.nlm.nih.gov/books/NBK143219/">WHO Handbook, capitolo sugli effetti sanitari</a>.</li>
+    <li id="f4"><span class="tag t-int">UE</span> Direttiva 2013/59/Euratom del Consiglio, del 5 dicembre 2013 (artt. 74, 75, 103; Allegati VIII e XIII). <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32013L0059">eur-lex.europa.eu, CELEX 32013L0059</a></li>
+    <li id="f5"><span class="tag t-it">IT</span> D.Lgs. 31 luglio 2020, n. 101 (artt. 10-19, 29; Allegato II). GU n. 201 del 12/08/2020, S.O. n. 29. <a href="https://www.gazzettaufficiale.it/eli/gu/2020/08/12/201/so/29/sg/pdf">gazzettaufficiale.it</a>; testo vigente su <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2020-07-31;101">normattiva.it</a>.</li>
+    <li id="f6"><span class="tag t-it">IT</span> D.Lgs. 25 novembre 2022, n. 203, correttivo del D.Lgs. 101/2020. GU n. 2 del 03/01/2023. <a href="https://www.gazzettaufficiale.it/eli/gu/2023/01/03/2/sg/pdf">gazzettaufficiale.it</a></li>
+    <li id="f7"><span class="tag t-it">IT</span> DPCM 11 gennaio 2024, <i>Piano nazionale d'azione per il radon 2023-2032</i>. GU Serie Generale n. 43 del 21/02/2024, S.O. n. 10. <a href="https://www.gazzettaufficiale.it/eli/gu/2024/02/21/43/so/10/sg/pdf">gazzettaufficiale.it</a>; testo integrale ISIN: <a href="https://www.isinucleare.it/sites/default/files/contenuto_redazione_isin/pnar_2023_2032.pdf">isinucleare.it</a>.</li>
+    <li id="f8"><span class="tag t-it">IT</span> Ministero della Salute, <i>Piano Nazionale Radon</i>, 2002 (tab. 3.2, dati sui materiali da costruzione). <a href="https://www.iss.it/documents/20126/0/Piano+Nazionale+Radon.pdf/5d27c0f3-f077-9daa-ebe1-bcb71387137b?t=1576593485291">iss.it</a></li>
+    <li id="f9"><span class="tag t-it">IT</span> Istituto Superiore di Sanità, portale radon: <a href="https://www.iss.it/radon">iss.it/radon</a>; "Come si misura il radon": <a href="https://radon.iss.it/tag/come-si-misura-il-radon/">radon.iss.it</a>; Archivio Nazionale Radon: <a href="http://radon.iss.it/2019/09/03/archivio-nazionale-radon/">radon.iss.it</a>.</li>
+    <li id="f10"><span class="tag t-it">IT</span> ISS, primo corso di formazione per esperti in interventi di risanamento radon ai sensi del D.Lgs. 101/2020. <a href="https://www.iss.it/en/archivio/-/asset_publisher/U2O0cK2cWrd9/content/corso-di-formazione-per-esperti-in-interventi-di-risanamento-radon-ai-sensi-del-d.lgs.101-2020">iss.it</a></li>
+    <li id="f11"><span class="tag t-it">IT</span> Regione Lombardia, DGR XII/5469 del 09/12/2025, <i>Linee guida per la prevenzione delle esposizioni al gas radon in ambienti indoor</i>. <a href="https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/01-sanita/05-prevenzione-e-stili-di-vita/01-sicurezza-negli-ambienti-di-vita/red-campagna-gas-radon/DGR%205469_2025_linee_guida_radon_all.pdf">regione.lombardia.it</a></li>
+    <li id="f12"><span class="tag t-it">IT</span> ARPA Lombardia, pagine sul radon: <a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/">il radon</a>, <a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/aree-prioritarie-in-italia/">aree prioritarie in Italia</a>, <a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/livelli-di-riferimento/">livelli di riferimento</a>, <a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/come-fare-per/">come fare per</a>, <a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/piano-nazionale-di-azione-per-il-radon-2023-2032/">PNAR 2023-2032</a>.</li>
+    <li id="f13"><span class="tag t-int">USA</span> U.S. EPA, <i>Consumer's Guide to Radon Reduction: How to Fix Your Home</i>, 2016. <a href="https://www.epa.gov/sites/default/files/2016-12/documents/2016_consumers_guide_to_radon_reduction.pdf">epa.gov (PDF)</a></li>
+    <li id="f14"><span class="tag t-int">IAEA</span> IAEA/WHO, <i>Protection of the Public against Exposure Indoors due to Radon and Other Natural Sources of Radiation</i>, Specific Safety Guide SSG-32, Vienna, 2015. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1651Web-62473672.pdf">iaea.org (PDF)</a></li>
+    <li id="f15"><span class="tag t-it">IT</span> ARPAT Toscana, <i>Radon: cosa fare</i> e schede tecniche sulle tecniche di mitigazione: <a href="https://www.arpat.toscana.it/radon-cosa-fare/">pagina indice</a>; <a href="https://www.arpat.toscana.it/temi-ambientali/radioattivita/radon/cosa-fare/radon-tecniche-mitigazione-scheda1-sigillatura.pdf">scheda 1, sigillatura</a>; <a href="https://www.arpat.toscana.it/app/uploads/temi-ambientali/radioattivita/radon/cosa-fare/radon-tecniche-mitigazione-scheda2-ventilazione-vespaio.pdf">scheda 2, vespaio</a>; <a href="https://www.arpat.toscana.it/app/uploads/temi-ambientali/radioattivita/radon/cosa-fare/radon-tecniche-mitigazione-scheda3-ventilazione-cantine.pdf">scheda 3, cantine</a>; <a href="https://www.arpat.toscana.it/temi-ambientali/radioattivita/radon/cosa-fare/radon-tecniche-mitigazione-scheda6-depressurizzazione-pozzetto-esterno.pdf">scheda 6, pozzetto esterno</a>; <a href="https://www.arpat.toscana.it/temi-ambientali/radioattivita/radon/cosa-fare/radon-tecniche-mitigazione-scheda8-pressurizzazione-suolo.pdf">scheda 8, pressurizzazione del suolo</a>; <a href="https://www.arpat.toscana.it/app/uploads/temi-ambientali/radioattivita/radon/cosa-fare/radon-tecniche-mitigazione-scheda10-ventilazione-ambienti-interni.pdf">scheda 10, ambienti interni</a>.</li>
+    <li id="f16"><span class="tag t-int">ISO</span> Serie ISO 11665, <i>Measurement of radioactivity in the environment. Air: radon-222</i>: <a href="https://www.iso.org/standard/82061.html">ISO 11665-4:2021</a> (misura integrata, campionamento passivo); <a href="https://www.iso.org/standard/76012.html">ISO 11665-8:2019</a> (indagini negli edifici); <a href="https://www.iso.org/standard/76013.html">ISO 11665-9:2019</a> (esalazione dai materiali da costruzione); <a href="https://www.iso.org/standard/61351.html">ISO 11665-11:2016</a> (gas nel suolo).</li>
+    <li id="f17"><span class="tag t-int">ISO</span> ISO/TS 11665-13, <i>Determination of the diffusion coefficient in waterproof materials: membrane two-side activity concentration test method</i>. Edizione 2017 ritirata il 03/12/2025 e sostituita dalla ISO/TS 11665-13:2025. <a href="https://www.iso.org/standard/70843.html">iso.org</a></li>
+    <li id="f18"><span class="tag t-int">Studio</span> Jiránek M., Kotrbatá M., <i>Radon diffusion coefficients in 360 waterproof materials of different chemical composition</i>, Radiation Protection Dosimetry, 2011, 145(2-3):178-183 (correzione in 148(2):274, 2012). <a href="https://academic.oup.com/rpd/article-abstract/145/2-3/178/1621123">academic.oup.com</a></li>
+    <li id="f19"><span class="tag t-prod">Produttore</span> University of Cantabria, LaRUC, <i>Radon diffusion coefficient in FOAMGLAS cellular glass thermal insulation</i>, rapporto finale del programma di prove commissionato da FOAMGLAS. <a href="https://www.foamglas.com/-/media/project/foamglas/public/shared/files/certifications/b---common-certificates/radon/radon-e2-final-report-foamglas-en.pdf">foamglas.com (PDF)</a></li>
+    <li id="f20"><span class="tag t-prod">Produttore</span> BELGLAS, <i>Protecting against radon with cellular glass boards</i>, 22/03/2019. <a href="https://belglas.com/2019/03/22/protecting-against-radon/">belglas.com</a></li>
+    <li id="f21"><span class="tag t-int">UK</span> BRE, <i>BR 211 – Radon: guidance on protective measures for new buildings</i>, edizione 2023. <a href="https://bregroup.com/store/bookshop/radon-guidance-on-protective-measures-for-new-buildings-2023-edition">bregroup.com</a></li>
+    <li id="f22"><span class="tag t-it">IT</span> Ministero dell'Ambiente e della Sicurezza Energetica, CAM edilizia, DM 24 novembre 2025: <a href="https://www.mase.gov.it/portale/documents/d/guest/allegato_1_cam_edilizia_30_10_25-def-pdf">Allegato 1</a>; <a href="https://www.mase.gov.it/portale/documents/d/guest/2026_04_10_cam_circolare-pdf">circolare MASE</a>.</li>
+    <li id="f23"><span class="tag t-int">Studio</span> Trevisi R., Risica S., D'Alessandro M., Paradiso D., Nuccetelli C., <i>Natural radioactivity in building materials in the European Union: a database and an estimate of radiological significance</i>, Journal of Environmental Radioactivity, 2012, 105:11-20. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0265931X11002402">sciencedirect.com</a></li>
+    <li id="f24"><span class="tag t-it">IT</span> ISS, <i>Radioattività nell'acqua potabile e nel cibo</i>, e D.Lgs. 15 febbraio 2016, n. 28 (GU del 07/03/2016). <a href="https://www.iss.it/radioattivit%C3%A0-nelle-acque-destinate-a-uso-umano/-/asset_publisher/L6pCAKa9c9V6/content/radioattivit%C3%A0-nell-acqua-potabile-e-nel-cibo">iss.it</a></li>
+    <li id="f25"><span class="tag t-it">IT</span> UNI, <i>Sistemi di misurazione del gas</i> (serie UNI/TS 11291). <a href="https://www.uni.com/sistemi-di-misurazione-del-gas-2/">uni.com</a>; <a href="https://store.uni.com/uni-ts-11291-1-2013">UNI/TS 11291-1:2013</a>.</li>
+    <li id="f26"><span class="tag t-it">Libro</span> Spedicato O., <i>Murature umide: cause e rimedi. Prevenzione e interventi di risanamento</i>, Grafill, 2026, ISBN 88-277-0530-8. Il quadro normativo e la bibliografia completi, divisi per capitolo, sono nella WebApp del libro. <a href="https://www.grafill.it/home/8965-2048-murature-umide-cause-rimedi.html">grafill.it</a></li>
+  </ol>
+
+  <footer>
+    Approfondimento tecnico a scopo informativo. Non sostituisce la misura, il progetto di un professionista abilitato né il testo ufficiale delle norme, che va sempre riscontrato prima dell'uso in una relazione o in un contraddittorio. Le fonti sono state verificate alla data indicata in testa alla pagina. Segnalazioni e correzioni: <a href="mailto:renzoarthome@gmail.com">renzoarthome@gmail.com</a>.
+  </footer>
+</div>
+
+<script src="../normative/logo.js"></script>
+<script>
+  /* Marchio: stesso meccanismo del catalogo e del quadro normativo. */
+  if (window.LOGO) {
+    document.querySelectorAll('.rah>i').forEach(function (e) {
+      e.style.backgroundImage = "url('" + window.LOGO + "')";
+    });
+    var fav = document.createElement('link');
+    fav.rel = 'icon'; fav.type = 'image/png'; fav.href = window.LOGO;
+    document.head.appendChild(fav);
+  }
+</script>
+</body>
+</html>
